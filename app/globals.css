@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #FBFAFF;
+  --foreground: #10102E;
+  --card: #FFFFFF;
+  --card-foreground: #10102E;
+  --popover: #FFFFFF;
+  --popover-foreground: #10102E;
+  --primary: #1E4FD8;
+  --primary-foreground: #FFFFFF;
+  --primary-deep: #16389B;
+  --secondary: #EEF1FE;
+  --secondary-foreground: #10102E;
+  --muted: #EEF1FE;
+  --muted-foreground: #6B6B8F;
+  --accent: #EEF1FE;
+  --accent-foreground: #10102E;
+  --destructive: #FF7A2F;
+  --border: rgba(16, 16, 46, 0.08);
+  --input: rgba(16, 16, 46, 0.14);
+  --ring: #1E4FD8;
+  --radius: 1.5rem;
+
+  --xp: #FF7A2F;
+  --tint-1: #FFF4EC;
+  --tint-2: #EAF6EE;
+  --tint-3: #EEF1FE;
+  --tint-4: #FDEEF4;
+  --edge-1: #FFD9BF;
+  --edge-2: #C6E6D2;
+  --edge-3: #C9D5FA;
+  --edge-4: #F8CFE0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-xp: var(--xp);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-num: var(--font-num);
+
+  --radius-sm: calc(var(--radius) - 12px);
+  --radius-md: calc(var(--radius) - 8px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+
+  .num {
+    font-family: var(--font-num), monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .card-soft {
+    border-radius: var(--radius);
+    border-width: 1.5px;
+    border-style: solid;
+    box-shadow: 0 2px 0 rgba(16, 16, 46, 0.04);
+  }
+
+  .btn-game {
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 4px 0 var(--primary-deep);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+
+  .btn-game:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--primary-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
