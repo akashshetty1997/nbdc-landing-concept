@@ -43,3 +43,10 @@ export const onboardingSteps = [
   { title: "Turn on location", body: "We only check it when you claim a challenge, to prove you showed up." },
   { title: "Complete your first challenge", body: "Snap the photo, bank the XP, watch your name enter the board." },
 ];
+
+export const nearby = {
+  name: "Cannoli Run",
+  place: "Mike's Pastry, North End",
+  xp: 200,
+  distance: "0.4 mi",
+};

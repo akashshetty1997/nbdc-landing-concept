@@ -450,10 +450,7 @@ export function SignupSheet({
               )}
 
               {step === 3 && (
-                <ProfileLoader
-                  email={email}
-                  onDone={() => setStep(4)}
-                />
+                <ProfileLoader email={email} onDone={() => setStep(4)} />
               )}
 
               {step === 4 && (
@@ -543,6 +540,16 @@ export function SignupSheet({
                     <Compass className="size-5" aria-hidden />
                     Explore Boston
                   </motion.button>
+
+                  <motion.a
+                    href="/complete"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.15 }}
+                    className="mt-3.5 text-[13.5px] font-semibold text-primary underline underline-offset-2"
+                  >
+                    Preview a completed challenge
+                  </motion.a>
                 </motion.div>
               )}
             </AnimatePresence>
